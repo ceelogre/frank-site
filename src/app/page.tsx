@@ -1,8 +1,25 @@
+'use client';
+
+import { useState } from 'react';
 import styles from "./page.module.css";
+import BookingModal from './components/BookingModal';
 
 export default function Home() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedExperience, setSelectedExperience] = useState('');
+
+  const handleBookNow = (experienceName: string) => {
+    setSelectedExperience(experienceName);
+    setIsModalOpen(true);
+  };
+
   return (
     <div className={styles.container}>
+      <BookingModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        experienceName={selectedExperience}
+      />
 
       {/* Hero Section */}
       <section className={styles.hero}>
@@ -14,7 +31,7 @@ export default function Home() {
             Embark on unforgettable adventures in Rwanda, from mountain gorillas to vibrant culture
           </p>
           <div className={styles.heroButtons}>
-            <button className={styles.primaryButton}>
+            <button className={styles.primaryButton} onClick={() => handleBookNow('')}>
               Book Experiences
             </button>
           </div>
@@ -44,7 +61,7 @@ export default function Home() {
               </div>
               <div className={styles.cardFooter}>
                 <span className={styles.price}>$1,500</span>
-                <button className={styles.cardButton}>Book Now</button>
+                <button className={styles.cardButton} onClick={() => handleBookNow('Mountain Gorilla Trekking')}>Book Now</button>
               </div>
             </div>
           </div>
@@ -64,7 +81,7 @@ export default function Home() {
               </div>
               <div className={styles.cardFooter}>
                 <span className={styles.price}>$80</span>
-                <button className={styles.cardButton}>Book Now</button>
+                <button className={styles.cardButton} onClick={() => handleBookNow('Nyungwe Forest Canopy Walk')}>Book Now</button>
               </div>
             </div>
           </div>
@@ -84,7 +101,7 @@ export default function Home() {
               </div>
               <div className={styles.cardFooter}>
                 <span className={styles.price}>$450</span>
-                <button className={styles.cardButton}>Book Now</button>
+                <button className={styles.cardButton} onClick={() => handleBookNow('Akagera Safari Experience')}>Book Now</button>
               </div>
             </div>
           </div>
@@ -104,7 +121,7 @@ export default function Home() {
               </div>
               <div className={styles.cardFooter}>
                 <span className={styles.price}>$60</span>
-                <button className={styles.cardButton}>Book Now</button>
+                <button className={styles.cardButton} onClick={() => handleBookNow('Traditional Village Tour')}>Book Now</button>
               </div>
             </div>
           </div>
@@ -147,7 +164,7 @@ export default function Home() {
             </div>
             <div className={styles.quote}>"</div>
             <p className={styles.testimonialText}>
-              Rwanda Explorers exceeded all expectations. The Akagera safari was phenomenal, and we saw all the Big Five. The team is professional and truly cares about sustainable tourism.
+              Frank exceeded all expectations. The Akagera safari was phenomenal, and we saw all the Big Five. The team is professional and truly cares about sustainable tourism.
             </p>
             <div className={styles.testimonialAuthor}>
               <div className={styles.authorInfo}>
@@ -181,7 +198,7 @@ export default function Home() {
       {/* Why Choose Us */}
       <section className={styles.whyUs}>
         <div className={styles.sectionHeader}>
-          <h2>Why Choose Rwanda Explorers</h2>
+          <h2>Why choose Frank Tour Guide</h2>
           <p>Experience Rwanda with confidence and care</p>
         </div>
         <div className={styles.features}>
@@ -208,7 +225,7 @@ export default function Home() {
         <div className={styles.ctaContent}>
           <h2>Ready to Start Your Adventure?</h2>
           <p>Book your Rwanda experience today and create memories that will last a lifetime</p>
-          <button className={styles.ctaButton}>Get Started Now</button>
+          <button className={styles.ctaButton} onClick={() => handleBookNow('')}>Get Started Now</button>
         </div>
       </section>
 
@@ -216,7 +233,7 @@ export default function Home() {
       <footer className={styles.footer}>
         <div className={styles.footerContent}>
           <div className={styles.footerSection}>
-            <h4>Rwanda Explorers</h4>
+            <h4>Frank Tour Guide</h4>
             <p>Your gateway to discovering Rwanda's natural beauty, wildlife, and rich culture.</p>
           </div>
           <div className={styles.footerSection}>
@@ -232,7 +249,7 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.footerBottom}>
-          <p>&copy; 2025 Rwanda Explorers. All rights reserved.</p>
+          <p>&copy; 2025 Frank Tour Guide. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rwanda Explorers - Book Unforgettable Travel Experiences",
-  description: "Discover the heart of Africa with Rwanda Explorers. Book authentic travel experiences including gorilla trekking, wildlife safaris, and cultural tours.",
+  title: "Frank Tour Guide - Book Unforgettable Travel Experiences",
+  description: "Discover the heart of Africa with Frank Tour Guide. Book authentic travel experiences including gorilla trekking, wildlife safaris, and cultural tours.",
 };
 
 export default function RootLayout({

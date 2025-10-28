@@ -4,7 +4,7 @@ export default function Nav() {
   return (
     <nav className={styles.nav}>
       <div className={styles.navContent}>
-        <div className={styles.logo}>Rwanda Explorers</div>
+        <div className={styles.logo}>Frank Tour Guide</div>
         <div className={styles.navLinks}>
           <a href="#experiences">Experiences</a>
           <a href="#about">About</a>
